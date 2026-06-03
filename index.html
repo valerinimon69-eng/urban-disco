@@ -1,0 +1,524 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin">
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#f1ece6;
+font-family:'Inter',sans-serif;
+color:#111;
+overflow-x:hidden;
+}
+
+/* ---------- grain ---------- */
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background-image:url("https://www.transparenttextures.com/patterns/noise.png");
+opacity:0.08;
+pointer-events:none;
+z-index:999;
+}
+
+/* ---------- HERO ---------- */
+
+.hero{
+min-height:100vh;
+padding:120px 40px 60px;
+position:relative;
+overflow:hidden;
+}
+
+.hero-grid{
+max-width:1450px;
+margin:auto;
+display:grid;
+grid-template-columns:1fr 520px;
+gap:80px;
+align-items:center;
+}
+
+/* ---------- TEXT ---------- */
+
+.hero-label{
+font-size:12px;
+letter-spacing:4px;
+text-transform:uppercase;
+opacity:0.5;
+margin-bottom:30px;
+}
+
+.hero-title{
+font-family:'Anton',sans-serif;
+font-size:150px;
+line-height:0.88;
+text-transform:uppercase;
+letter-spacing:-4px;
+max-width:900px;
+position:relative;
+}
+
+.hero-title span{
+color:#7f1024;
+}
+
+.hand{
+position:absolute;
+right:40px;
+bottom:-20px;
+font-family:'Caveat',cursive;
+font-size:42px;
+color:#7f1024;
+transform:rotate(-6deg);
+}
+
+.hero-text{
+margin-top:40px;
+max-width:620px;
+font-size:18px;
+line-height:1.9;
+opacity:0.75;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.buttons{
+display:flex;
+gap:18px;
+margin-top:48px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:18px 34px;
+border-radius:100px;
+font-size:12px;
+letter-spacing:2px;
+text-transform:uppercase;
+transition:0.35s;
+cursor:pointer;
+text-decoration:none;
+display:inline-block;
+}
+
+.btn-dark{
+background:#111;
+color:white;
+}
+
+.btn-dark:hover{
+background:#7f1024;
+}
+
+.btn-light{
+border:1px solid rgba(0,0,0,0.1);
+background:transparent;
+color:#111;
+}
+
+.btn-light:hover{
+background:white;
+}
+
+/* ---------- IMAGE ---------- */
+
+.hero-image{
+height:760px;
+border-radius:28px;
+overflow:hidden;
+background:#ddd;
+position:relative;
+}
+
+.hero-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:grayscale(100%);
+}
+
+.photo-placeholder{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:12px;
+letter-spacing:3px;
+text-transform:uppercase;
+opacity:0.4;
+}
+
+/* ---------- FLOATING ---------- */
+
+.note{
+position:absolute;
+font-size:13px;
+letter-spacing:2px;
+text-transform:uppercase;
+opacity:0.15;
+}
+
+.n1{
+top:120px;
+right:6%;
+}
+
+.n2{
+bottom:80px;
+left:6%;
+}
+
+/* ---------- SECTION ---------- */
+
+.section{
+padding:120px 40px;
+}
+
+.container{
+max-width:1400px;
+margin:auto;
+}
+
+/* ---------- BIG TEXT ---------- */
+
+.big-editorial{
+font-family:'Anton',sans-serif;
+font-size:120px;
+line-height:0.9;
+text-transform:uppercase;
+letter-spacing:-3px;
+max-width:1200px;
+margin-bottom:50px;
+}
+
+.big-editorial span{
+color:#7f1024;
+}
+
+/* ---------- CARDS ---------- */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:24px;
+}
+
+.card{
+background:rgba(255,255,255,0.45);
+padding:42px;
+border-radius:26px;
+backdrop-filter:blur(10px);
+border:1px solid rgba(0,0,0,0.05);
+min-height:320px;
+position:relative;
+overflow:hidden;
+}
+
+.card::after{
+content:"";
+position:absolute;
+width:200px;
+height:200px;
+border:1px solid rgba(127,16,36,0.1);
+border-radius:50%;
+right:-80px;
+bottom:-80px;
+}
+
+.card-number{
+font-size:13px;
+opacity:0.35;
+margin-bottom:24px;
+}
+
+.card h3{
+font-family:'Anton',sans-serif;
+font-size:44px;
+line-height:1;
+margin-bottom:22px;
+text-transform:uppercase;
+letter-spacing:-1px;
+}
+
+.card p{
+line-height:1.9;
+opacity:0.75;
+}
+
+/* ---------- QUOTE ---------- */
+
+.quote{
+padding:120px 60px;
+background:#111;
+color:white;
+border-radius:40px;
+position:relative;
+overflow:hidden;
+}
+
+.quote::before{
+content:"";
+position:absolute;
+width:600px;
+height:600px;
+background:radial-gradient(circle,
+rgba(127,16,36,0.35),
+transparent 70%);
+right:-250px;
+top:-250px;
+}
+
+.quote-text{
+font-family:'Anton',sans-serif;
+font-size:110px;
+line-height:0.9;
+text-transform:uppercase;
+letter-spacing:-3px;
+position:relative;
+z-index:2;
+max-width:1100px;
+}
+
+.quote-text span{
+color:#c75f72;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media(max-width:1100px){
+
+.hero-grid{
+grid-template-columns:1fr;
+}
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.hero-title{
+font-size:88px;
+}
+
+.big-editorial{
+font-size:72px;
+}
+
+.quote-text{
+font-size:70px;
+}
+
+.hero-image{
+height:500px;
+}
+
+}
+
+@media(max-width:700px){
+
+.hero{
+padding:100px 24px 60px;
+}
+
+.section{
+padding:90px 24px;
+}
+
+.hero-title{
+font-size:58px;
+letter-spacing:-2px;
+}
+
+.big-editorial{
+font-size:52px;
+}
+
+.quote-text{
+font-size:48px;
+}
+
+.hero-text{
+font-size:16px;
+}
+
+.hero-image{
+height:420px;
+}
+
+}
+
+</style>
+
+<section class="hero">
+
+<div class="note n1">
+ты не обязана быть удобной
+</div>
+
+<div class="note n2">
+исследование себя
+</div>
+
+<div class="hero-grid">
+
+<div>
+
+<div class="hero-label">
+ПСИХОЛОГ · ОЧНО И ОНЛАЙН
+</div>
+
+<div class="hero-title">
+
+ТЕБЯ НЕ НУЖНО
+<span>СПАСАТЬ</span>
+
+<div class="hand">
+ты не сломана
+</div>
+
+</div>
+
+<div class="hero-text">
+
+Иногда человек годами живет
+в эмоциональном напряжении,
+пытаясь быть правильным,
+удобным,
+нужным для всех —
+и постепенно теряет контакт с собой.
+
+Это пространство,
+где можно остановиться,
+исследовать свои чувства
+и перестать жить в режиме выживания.
+
+</div>
+
+<div class="buttons">
+
+<a class="btn btn-dark" href="#contact">
+Записаться
+</a>
+
+<a class="btn btn-light" href="#articles">
+Статьи
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<!-- ВСТАВЬ СВОЕ ФОТО -->
+
+<div class="photo-placeholder">
+PHOTO
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="container">
+
+<div class="big-editorial">
+ТЫ НЕ СЛИШКОМ
+<span>ЧУВСТВИТЕЛЬНАЯ</span>
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<div class="card-number">
+01
+</div>
+
+<h3>
+Созависимость
+</h3>
+
+<p>
+Работа с эмоциональной зависимостью,
+страхом быть отвергнутой
+и потерей себя в отношениях.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-number">
+02
+</div>
+
+<h3>
+Сценарии
+</h3>
+
+<p>
+Исследование повторяющихся моделей,
+семейных установок
+и эмоционального наследия.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-number">
+03
+</div>
+
+<h3>
+Границы
+</h3>
+
+<p>
+Формирование внутренней опоры,
+контакта с собой
+и способности слышать свои чувства.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="container">
+
+<div class="quote">
+
+<div class="quote-text">
+
+ТЕБЯ УЧИЛИ
+<span>МОЛЧАТЬ</span>
+О ЧУВСТВАХ
+
+</div>
+
+</div>
+
+</div>
+
+</section>
